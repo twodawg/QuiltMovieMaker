@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quilt Video Maker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <h1>Quilt Video Maker</h1>
+        <p>Create a quilt-based output video from a single input video in your browser.</p>
+      </header>
+
+      <section class="panel controls" aria-label="Controls">
+        <div class="field wide">
+          <label for="videoInput">Input Video</label>
+          <input id="videoInput" type="file" accept="video/*" />
+        </div>
+
+        <div class="field">
+          <label for="rowsInput">Rows</label>
+          <input id="rowsInput" type="number" min="1" max="32" value="12" />
+        </div>
+
+        <div class="field">
+          <label for="colsInput">Columns</label>
+          <input id="colsInput" type="number" min="1" max="32" value="8" />
+        </div>
+
+        <div class="field">
+          <label for="zoomInput">Tile Zoom (x)</label>
+          <input id="zoomInput" type="range" min="0.01" max="4" step="0.001" value="0.167" />
+          <p class="range-value">Zoom: <span id="zoomValue">0.167x</span></p>
+        </div>
+
+        <div class="field">
+          <label for="tileSizeText">Computed Tile Size</label>
+          <input id="tileSizeText" type="text" value="-" readonly />
+        </div>
+
+        <div class="field">
+          <label for="fpsInput">Output FPS</label>
+          <input id="fpsInput" type="number" min="1" max="120" step="1" value="60" />
+        </div>
+
+        <div class="field">
+          <label for="loopsInput">Sequence Loops</label>
+          <input id="loopsInput" type="number" min="1" max="100" step="1" value="4" />
+        </div>
+
+        <div class="field">
+          <label for="spreadInput">History Spread (sec)</label>
+          <input id="spreadInput" type="number" min="0.1" max="20" step="0.1" value="2.0" />
+        </div>
+
+        <div class="field checkbox">
+          <label for="invertOrderInput">Reverse Each Loop</label>
+          <input id="invertOrderInput" type="checkbox" />
+        </div>
+
+        <div class="actions wide">
+          <button id="generateBtn" type="button" disabled>Generate Quilt Video</button>
+          <a id="downloadLink" class="button disabled" download="" href="#" aria-disabled="true">Download Video</a>
+        </div>
+      </section>
+
+      <section class="panel status" aria-label="Status">
+        <div class="status-grid">
+          <p><strong>Source:</strong> <span id="sourceMeta">No video selected</span></p>
+          <p><strong>Output:</strong> <span id="outputMeta">-</span></p>
+          <p><strong>Audio:</strong> <span id="audioStatus">Unknown</span></p>
+          <p><strong>State:</strong> <span id="stateStatus">Idle</span></p>
+        </div>
+        <progress id="progressBar" max="1" value="0"></progress>
+        <p id="message" class="message"></p>
+      </section>
+
+      <section class="panel preview" aria-label="Preview">
+        <div class="video-wrap">
+          <h2>Input</h2>
+          <video id="sourceVideo" controls playsinline muted></video>
+        </div>
+        <div class="video-wrap">
+          <h2>Output</h2>
+          <video id="outputVideo" controls playsinline></video>
+        </div>
+      </section>
+
+      <canvas id="renderCanvas" class="offscreen"></canvas>
+      <video id="driverVideo" class="offscreen" playsinline></video>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
